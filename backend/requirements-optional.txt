@@ -1,0 +1,7 @@
+# Optional integrations — the platform detects these at runtime and works
+# without them (built-in statistical drift engine + local registry).
+# Install with:  pip install -r requirements-optional.txt
+
+xgboost>=2.0            # adds the XGBoost classifier / regressor
+mlflow>=2.10            # experiment tracking; without it runs are logged locally
+evidently>=0.6          # extra drift cross-check alongside the native KS/chi2/PSI engine

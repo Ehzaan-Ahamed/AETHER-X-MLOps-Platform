@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-900 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(circle at 12% -10%, rgba(139, 92, 246, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 0%, rgba(34, 211, 238, 0.12), transparent 40%),
+    linear-gradient(180deg, #070c1a 0%, #05080f 100%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-sm shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:border-accent-cyan/30 hover:bg-white/[0.05];
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-850/80 px-3 py-2.5 text-sm text-slate-100
+      placeholder:text-slate-500 outline-none transition
+      focus:border-accent-cyan/60 focus:ring-2 focus:ring-accent-cyan/20;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-accent-indigo via-accent-violet to-accent-cyan text-white
+      shadow-glow hover:brightness-110 active:scale-[0.99];
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/[0.03] text-slate-200 hover:border-white/25 hover:bg-white/[0.07];
+  }
+  .btn-danger {
+    @apply btn border border-rose-500/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20;
+  }
+  .table-base {
+    @apply w-full text-left text-sm;
+  }
+  .table-base th {
+    @apply whitespace-nowrap border-b border-white/[0.07] px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500;
+  }
+  .table-base td {
+    @apply border-b border-white/[0.04] px-3 py-2.5 align-middle text-slate-300;
+  }
+  .table-base tbody tr:hover {
+    @apply bg-white/[0.03];
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
